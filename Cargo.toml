@@ -21,3 +21,6 @@ riot-sys = "0.7.16"
 # c2rust >= 0.22 emits type paths with a leading "::", which the released
 # derive turns into an empty identifier and panics on
 c2rust-bitfields-derive = { path = "vendor/c2rust-bitfields-derive" }
+# 0.9.2 does not build with Rust 1.100 (E0119 on Termination); the fix is
+# merged upstream but not released
+riot-wrappers = { git = "https://github.com/RIOT-OS/rust-riot-wrappers", rev = "0884b164a049a7e5ce8b774554ee9822069d9eee" }
