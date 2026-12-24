@@ -46,7 +46,11 @@ jobs:
       - run:
           name: Generate Clippy report
           command: |
-            cargo clippy --message-format=json > clippy-report.json || true
+            # riot-sys needs the RIOT build environment; keep only cargo's
+            # JSON lines from make's output
+            make cargo-command \
+              CARGO_COMMAND="cargo clippy --release --message-format=json" \
+              | grep '^{' > clippy-report.json
       - run:
           name: Build the application
           command: make
